@@ -1,26 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
+import { about_title, title } from "@/localisation/text";
+import { DarkTheme, DefaultTheme, Icon, Label, ThemeProvider } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useColorScheme } from "react-native";
-import { i18n } from "../../localisation/mylocalisation";
 
 export default function RootLayout() {
-  let title = i18n.t("title")
-  let about = i18n.t("about")
   const colorSheme = useColorScheme();
   return (
     <ThemeProvider value={colorSheme === "dark" ? DarkTheme : DefaultTheme}>
       <NativeTabs iconColor={"red"} badgeBackgroundColor={"red"}>
         <NativeTabs.Trigger name="home">
-          <NativeTabs.Trigger.Icon
+          <Icon
             sf={"house"} md={"home"}
           />
-          <NativeTabs.Trigger.Label>{title}</NativeTabs.Trigger.Label>
+          <Label>{title}</Label>
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="about">
-          <NativeTabs.Trigger.Icon
+          <Icon
             sf={"info"} md={"info"}
           />
-          <NativeTabs.Trigger.Label>{about}</NativeTabs.Trigger.Label>
+          <Label>{about_title}</Label>
         </NativeTabs.Trigger>
       </NativeTabs>
     </ThemeProvider>

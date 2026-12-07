@@ -1,9 +1,9 @@
+import { title } from "@/localisation/text";
 import { Button, Host, List, ListItem, Text } from "@expo/ui";
 import * as Clipboard from 'expo-clipboard';
 import * as Device from 'expo-device';
 import { Stack } from 'expo-router';
 import { Alert } from 'react-native';
-import { i18n } from '../../../localisation/mylocalisation';
 
 const DATA = [
   { name: "Manufacturer", value: Device.manufacturer },
@@ -20,7 +20,6 @@ const DATA = [
   { name: "OS Build-ID", value: Device.osBuildId }
 ]
 export default function Index() {
-  let title = i18n.t("title")
   return (
     <>
       <Stack.Screen options={{ title: title, headerLargeTitle: true }} />
